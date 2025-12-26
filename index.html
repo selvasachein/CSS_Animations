@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>CSS Animation Properties Demo</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+*{box-sizing:border-box;font-family:Arial,Helvetica,sans-serif}
+
+body{
+  margin:0;
+  background:white;
+  min-height:100vh;
+}
+
+header{
+  padding:14px 20px;
+  background:aliceblue;
+  border-bottom:3px solid indigo;
+  font-size:22px;
+  font-weight:bold;
+  color:darkblue;
+}
+
+.app{
+  display:flex;
+  height:calc(100vh - 70px);
+}
+
+.controls{
+  width:360px;
+  padding:16px;
+  background:ghostwhite;
+  border-right:2px solid lavender;
+  overflow:auto;
+}
+
+.sub{
+  font-weight:bold;
+  margin:12px 0 6px;
+  color:midnightblue;
+}
+
+.group{margin-bottom:14px}
+
+select,button{
+  width:100%;
+  padding:8px;
+  border-radius:6px;
+  border:1px solid gray;
+  margin-bottom:6px;
+  font-size:14px;
+}
+
+button{
+  background:indigo;
+  color:white;
+  cursor:pointer;
+}
+
+.demo{
+  flex:1;
+  padding:20px;
+}
+
+.stage{
+  width:100%;
+  min-height:200px;
+  border:3px dashed indigo;
+  border-radius:12px;
+  padding:20px;
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:flex-start;
+}
+
+.logo{
+  width:100px;
+  height:100px;
+}
+
+.code{
+  background:midnightblue;
+  color:white;
+  padding:10px;
+  border-radius:8px;
+  font-family:Consolas,monospace;
+  margin:12px 0;
+  white-space:pre;
+}
+
+.desc{
+  background:aliceblue;
+  border-left:5px solid indigo;
+  padding:10px;
+  border-radius:8px;
+  color:black;
+  white-space:pre-line;
+}
+
+@keyframes move{
+  from{transform:translateX(0)}
+  to{transform:translateX(200px)}
+}
+</style>
+</head>
+
+<body>
+
+<header>CSS Animation Properties Interactive Demo</header>
+
+<div class="app">
+
+<div class="controls">
+
+<div class="sub">animation-name</div>
+<div class="group">
+<select onchange="setAnimName(this.value)">
+<option disabled selected>Choose</option>
+<option value="move">move</option>
+</select>
+</div>
+
+<div class="sub">animation-duration</div>
+<div class="group">
+<select onchange="setAnimDuration(this.value)">
+<option disabled selected>Choose</option>
+<option value="1s">1s</option>
+<option value="2s">2s</option>
+<option value="4s">4s</option>
+</select>
+</div>
+
+<div class="sub">animation-timing-function</div>
+<div class="group">
+<select onchange="setAnimTiming(this.value)">
+<option disabled selected>Choose</option>
+<option value="linear">linear</option>
+<option value="ease">ease</option>
+<option value="ease-in-out">ease-in-out</option>
+</select>
+</div>
+
+<div class="sub">animation-delay</div>
+<div class="group">
+<select onchange="setAnimDelay(this.value)">
+<option disabled selected>Choose</option>
+<option value="0s">0s</option>
+<option value="1s">1s</option>
+<option value="2s">2s</option>
+</select>
+</div>
+
+<div class="sub">animation-iteration-count</div>
+<div class="group">
+<select onchange="setAnimIteration(this.value)">
+<option disabled selected>Choose</option>
+<option value="1">1</option>
+<option value="2">2</option>
+<option value="infinite">infinite</option>
+</select>
+</div>
+
+<div class="sub">animation-direction</div>
+<div class="group">
+<select onchange="setAnimDirection(this.value)">
+<option disabled selected>Choose</option>
+<option value="normal">normal</option>
+<option value="alternate">alternate</option>
+</select>
+</div>
+
+<div class="sub">animation-fill-mode</div>
+<div class="group">
+<select onchange="setAnimFill(this.value)">
+<option disabled selected>Choose</option>
+<option value="none">none</option>
+<option value="forwards">forwards</option>
+</select>
+</div>
+
+<button onclick="resetAll()">Reset</button>
+
+</div>
+
+<div class="demo">
+<h2>Live Preview</h2>
+
+<div class="stage">
+<img src="logo.png" id="logo" class="logo">
+</div>
+
+<h2>Minimal CSS Used</h2>
+<div id="code" class="code">Select an option</div>
+<div id="desc" class="desc">Description will appear here</div>
+</div>
+
+</div>
+
+<script>
+const logo = document.getElementById("logo");
+const code = document.getElementById("code");
+const desc = document.getElementById("desc");
+
+const applied = {};
+
+function restartAnimation(){
+  logo.style.animation = "none";
+  logo.offsetHeight;
+  Object.entries(applied).forEach(([k,v])=>{
+    logo.style.setProperty(k,v);
+  });
+}
+
+function updateCode(){
+  const lines = Object.entries(applied).map(([k,v])=>`${k}: ${v};`);
+  code.innerText = lines.length ? lines.join("\n") : "Select an option";
+}
+
+function setAnimName(v){
+  applied["animation-name"] = v;
+  restartAnimation(); updateCode();
+  desc.innerText="Specifies the keyframes animation name.";
+}
+
+function setAnimDuration(v){
+  applied["animation-duration"] = v;
+  restartAnimation(); updateCode();
+  desc.innerText="Defines duration of one animation cycle.";
+}
+
+function setAnimTiming(v){
+  applied["animation-timing-function"] = v;
+  restartAnimation(); updateCode();
+  desc.innerText="Controls animation speed curve.";
+}
+
+function setAnimDelay(v){
+  applied["animation-delay"] = v;
+  restartAnimation(); updateCode();
+  desc.innerText="Delays animation start.";
+}
+
+function setAnimIteration(v){
+  applied["animation-iteration-count"] = v;
+  restartAnimation(); updateCode();
+  desc.innerText="Defines how many times animation runs.";
+}
+
+function setAnimDirection(v){
+  applied["animation-direction"] = v;
+  restartAnimation(); updateCode();
+  desc.innerText="Controls animation playback direction.";
+}
+
+function setAnimFill(v){
+  applied["animation-fill-mode"] = v;
+  restartAnimation(); updateCode();
+  desc.innerText="Controls styles before and after animation.";
+}
+
+function resetAll(){
+  logo.removeAttribute("style");
+  Object.keys(applied).forEach(k=>delete applied[k]);
+  code.innerText="Select an option";
+  desc.innerText="Description will appear here";
+  document.querySelectorAll("select").forEach(s=>s.selectedIndex=0);
+}
+</script>
+
+</body>
+</html>
